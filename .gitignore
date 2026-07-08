@@ -1,0 +1,3 @@
+# artefatos de teste do Playwright e screenshots temporários
+.playwright-mcp/
+*.png

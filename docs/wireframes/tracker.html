@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframe — RDR2 Tracker de Extras</title>
+<style>
+  :root{
+    --ink:#0e0c09;         /* fundo geral, preto-couro quente */
+    --coal:#171310;        /* painéis */
+    --coal-2:#201a14;      /* elevação */
+    --cream:#e8dcc0;       /* texto principal, papel envelhecido */
+    --cream-dim:#9c8f76;   /* texto secundário */
+    --blood:#c23b2e;       /* vermelhão RDR2 */
+    --blood-hi:#da4a3b;
+    --gold:#c9a356;        /* progresso / conclusão */
+    --hairline:rgba(232,220,192,.14);
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:'Segoe UI',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{color-scheme:dark}
+  body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-size:15px;line-height:1.5}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  .wf-note{background:#2a2015;color:var(--gold);border-bottom:1px solid var(--hairline);
+    text-align:center;padding:6px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+  /* ---------- header ---------- */
+  header{display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+    padding:14px 24px;border-bottom:1px solid var(--hairline);background:var(--coal)}
+  .brand{font-family:var(--serif);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:19px}
+  .brand em{color:var(--blood);font-style:normal}
+  .chapter{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--cream-dim)}
+  .chapter select{background:var(--coal-2);color:var(--cream);border:1px solid var(--hairline);
+    padding:6px 10px;font-family:var(--serif);letter-spacing:.06em}
+  .spacer{flex:1}
+  .tools{display:flex;gap:10px}
+  .btn{border:1px solid var(--hairline);padding:6px 14px;font-size:13px;letter-spacing:.04em;color:var(--cream-dim)}
+  .btn:hover{border-color:var(--gold);color:var(--cream)}
+  .overall{text-align:right}
+  .overall b{font-family:var(--serif);font-size:22px;color:var(--gold)}
+  .overall span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim)}
+
+  /* ---------- shell ---------- */
+  .shell{display:flex;min-height:calc(100vh - 92px)}
+  nav{width:230px;flex-shrink:0;border-right:1px solid var(--hairline);padding:18px 0}
+  .nav-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    padding:11px 20px;color:var(--cream-dim);font-size:14px;border-left:3px solid transparent}
+  .nav-item:hover{color:var(--cream);background:var(--coal)}
+  .nav-item.active{color:var(--cream);border-left-color:var(--blood);background:var(--coal)}
+  .nav-item .pct{margin-left:auto;font-size:11px;color:var(--gold);font-family:var(--serif)}
+  main{flex:1;padding:28px 32px;max-width:1100px}
+
+  h2{font-family:var(--serif);text-transform:uppercase;letter-spacing:.16em;font-size:17px;
+    padding-bottom:10px;margin-bottom:20px;border-bottom:1px solid var(--hairline)}
+  h2 small{display:block;font-family:var(--sans);text-transform:none;letter-spacing:0;
+    font-size:12px;color:var(--cream-dim);margin-top:4px}
+  .view{display:none}
+  .view.active{display:block}
+
+  /* ---------- barras ---------- */
+  .bar{height:5px;background:var(--coal-2);position:relative;overflow:hidden}
+  .bar i{position:absolute;inset:0;right:auto;background:var(--gold)}
+
+  /* ---------- painel ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:32px}
+  .card{background:var(--coal);border:1px solid var(--hairline);padding:16px}
+  .card h3{font-family:var(--serif);font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .card .nums{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .card .nums b{font-family:var(--serif);font-size:24px;color:var(--gold)}
+  .card .nums span{font-size:12px;color:var(--cream-dim)}
+  .radar{background:var(--coal);border:1px solid var(--hairline);padding:16px}
+  .radar h3{font-family:var(--serif);font-size:14px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--blood-hi);margin-bottom:12px}
+  .radar li{list-style:none;display:flex;gap:10px;align-items:center;padding:7px 0;
+    border-top:1px solid var(--hairline);font-size:14px}
+
+  .window{font-size:11px;letter-spacing:.08em;color:var(--ink);background:var(--cream-dim);
+    padding:2px 8px;font-family:var(--serif);white-space:nowrap}
+  .window.closing{background:var(--blood);color:var(--cream)}
+
+  /* ---------- desafios ---------- */
+  .challenges{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .ch{background:var(--coal);border:1px solid var(--hairline);padding:16px}
+  .ch-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .ch-head h3{font-family:var(--serif);font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+  .ch-rank{font-family:var(--serif);font-size:22px;color:var(--gold)}
+  .ch-rank span{font-size:13px;color:var(--cream-dim)}
+  .ch .task{font-size:13px;color:var(--cream-dim);margin:8px 0 12px;min-height:38px}
+  .stepper{display:flex;align-items:center;gap:8px}
+  .stepper button{width:32px;height:32px;border:1px solid var(--hairline);font-size:16px;color:var(--cream)}
+  .stepper button:hover{border-color:var(--gold)}
+  .pips{display:flex;gap:4px;flex:1}
+  .pip{flex:1;height:8px;background:var(--coal-2);border:1px solid var(--hairline)}
+  .pip.on{background:var(--gold);border-color:var(--gold)}
+  .pip.max{background:var(--blood);border-color:var(--blood)}
+  .confirm-chip{font-size:11px;color:var(--blood-hi);letter-spacing:.06em;text-transform:uppercase}
+  .done-chip{font-size:11px;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+
+  /* ---------- listas de missões / checklists ---------- */
+  .group{margin-bottom:26px}
+  .group-h{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:13px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:10px}
+  .group-h .line{flex:1;height:1px;background:var(--hairline)}
+  .row{display:flex;align-items:center;gap:12px;background:var(--coal);
+    border:1px solid var(--hairline);padding:12px 14px;margin-bottom:8px}
+  .row label{display:flex;align-items:center;gap:12px;flex:1;cursor:pointer}
+  .row input[type=checkbox]{width:17px;height:17px;accent-color:var(--gold)}
+  .row .name{font-size:14px}
+  .row.done .name{color:var(--cream-dim);text-decoration:line-through}
+  .row .giver{font-size:12px;color:var(--cream-dim)}
+
+  /* lacrado — assinatura anti-spoiler */
+  .row.sealed{background:repeating-linear-gradient(-45deg,var(--coal),var(--coal) 12px,#1b1611 12px,#1b1611 14px)}
+  .row.sealed .name{color:var(--cream-dim);font-family:var(--serif);letter-spacing:.3em}
+  .stamp{font-family:var(--serif);font-weight:700;font-size:11px;letter-spacing:.18em;color:var(--blood-hi);
+    border:2px solid var(--blood);padding:3px 9px;transform:rotate(-4deg);text-transform:uppercase;white-space:nowrap}
+  .break-seal{font-size:12px;color:var(--cream-dim);border:1px solid var(--hairline);padding:5px 10px}
+  .break-seal:hover{color:var(--blood-hi);border-color:var(--blood)}
+
+  .search{width:100%;max-width:420px;background:var(--coal-2);border:1px solid var(--hairline);
+    color:var(--cream);padding:9px 12px;margin-bottom:18px}
+  .placeholder{border:1px dashed var(--hairline);padding:28px;color:var(--cream-dim);
+    font-size:14px;text-align:center;line-height:1.8}
+
+  footer{border-top:1px solid var(--hairline);padding:12px 24px;font-size:12px;color:var(--cream-dim);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  @media (max-width:860px){
+    .shell{flex-direction:column}
+    nav{width:100%;display:flex;overflow-x:auto;border-right:none;border-bottom:1px solid var(--hairline);padding:0}
+    .nav-item{white-space:nowrap;border-left:none;border-bottom:3px solid transparent;padding:12px 14px}
+    .nav-item.active{border-bottom-color:var(--blood)}
+    .nav-item .pct{display:none}
+    main{padding:20px 16px}
+    header{padding:12px 16px;gap:12px}
+    .overall{display:none}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .row,.btn,.nav-item,.break-seal{transition:border-color .15s,color .15s,background .15s}
+  }
+</style>
+</head>
+<body>
+
+<div class="wf-note">Wireframe — layout para validação · dados ilustrativos, sem persistência</div>
+
+<header>
+  <div class="brand">RDR2 <em>&mdash;</em> Diário de Extras</div>
+  <div class="chapter">
+    <label for="chsel">Capítulo atual</label>
+    <select id="chsel">
+      <option>Capítulo 1</option>
+      <option>Capítulo 2</option>
+      <option selected>Capítulo 3</option>
+      <option>Capítulo 4</option>
+      <option>Capítulo 5</option>
+      <option>Capítulo 6</option>
+      <option>Epílogo I</option>
+      <option>Epílogo II</option>
+    </select>
+  </div>
+  <div class="spacer"></div>
+  <div class="tools">
+    <button class="btn" onclick="alert('No app real: baixa um JSON com todo o seu progresso.')">Exportar progresso</button>
+    <button class="btn" onclick="alert('No app real: restaura progresso de um JSON exportado.')">Importar</button>
+  </div>
+  <div class="overall"><b>23%</b><span>Extras concluídos</span></div>
+</header>
+
+<div class="shell">
+  <nav id="nav">
+    <button class="nav-item active" data-v="painel">Painel <span class="pct">—</span></button>
+    <button class="nav-item" data-v="desafios">Desafios <span class="pct">46%</span></button>
+    <button class="nav-item" data-v="missoes">Missões de Estranhos <span class="pct">21%</span></button>
+    <button class="nav-item" data-v="pedidos">Solicitações de Itens <span class="pct">10%</span></button>
+    <button class="nav-item" data-v="colecionaveis">Colecionáveis <span class="pct">18%</span></button>
+    <button class="nav-item" data-v="caca">Caça &amp; Pesca <span class="pct">12%</span></button>
+    <button class="nav-item" data-v="acampamento">Acampamento <span class="pct">35%</span></button>
+    <button class="nav-item" data-v="compendio">Compêndio <span class="pct">40%</span></button>
+  </nav>
+
+  <main>
+    <!-- ================= PAINEL ================= -->
+    <section class="view active" id="v-painel">
+      <h2>Painel <small>Visão geral do progresso por categoria</small></h2>
+      <div class="cards">
+        <div class="card"><h3>Desafios</h3><div class="nums"><b>41<span style="font-size:13px;color:var(--cream-dim)">/90</span></b><span>níveis</span></div><div class="bar"><i style="width:46%"></i></div></div>
+        <div class="card"><h3>Missões de Estranhos</h3><div class="nums"><b>3<span style="font-size:13px;color:var(--cream-dim)">/14</span></b><span>até o cap. atual</span></div><div class="bar"><i style="width:21%"></i></div></div>
+        <div class="card"><h3>Solicitações de Itens</h3><div class="nums"><b>1<span style="font-size:13px;color:var(--cream-dim)">/10</span></b><span>atendidas</span></div><div class="bar"><i style="width:10%"></i></div></div>
+        <div class="card"><h3>Colecionáveis</h3><div class="nums"><b>34<span style="font-size:13px;color:var(--cream-dim)">/190</span></b><span>itens</span></div><div class="bar"><i style="width:18%"></i></div></div>
+        <div class="card"><h3>Caça &amp; Pesca</h3><div class="nums"><b>4<span style="font-size:13px;color:var(--cream-dim)">/34</span></b><span>lendários e pedidos</span></div><div class="bar"><i style="width:12%"></i></div></div>
+        <div class="card"><h3>Acampamento</h3><div class="nums"><b>7<span style="font-size:13px;color:var(--cream-dim)">/20</span></b><span>melhorias e bolsas</span></div><div class="bar"><i style="width:35%"></i></div></div>
+      </div>
+
+      <div class="radar">
+        <h3>Perdíveis no radar</h3>
+        <ul>
+          <li><span class="window closing">até o fim do cap. 3</span> Item ilustrativo de janela apertada — sem dizer o motivo <button class="break-seal" style="margin-left:auto" onclick="alert('Vai direto para o item na categoria dele.')">ver</button></li>
+          <li><span class="window">Cap. 2–4</span> Solicitação de item de um companheiro do acampamento <button class="break-seal" style="margin-left:auto" onclick="alert('Vai direto para o item na categoria dele.')">ver</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= DESAFIOS ================= -->
+    <section class="view" id="v-desafios">
+      <h2>Desafios <small>9 desafios &times; 10 níveis · clique nos botões &minus;/&plus; para registrar seu nível</small></h2>
+      <div class="challenges" id="chal"></div>
+    </section>
+
+    <!-- ================= MISSÕES ================= -->
+    <section class="view" id="v-missoes">
+      <h2>Missões de Estranhos <small>Agrupadas por capítulo de surgimento · futuras ficam lacradas</small></h2>
+
+      <div class="group">
+        <div class="group-h">Capítulo 2 <span class="line"></span></div>
+        <div class="row done">
+          <label><input type="checkbox" checked><span class="name">Empréstimos e Outros Pecados</span></label>
+          <span class="giver">Leopold Strauss</span><span class="window">Cap. 2–4</span>
+        </div>
+        <div class="row">
+          <label><input type="checkbox"><span class="name">O Mais Nobre dos Homens, e uma Mulher</span></label>
+          <span class="giver">Theodore Levin</span><span class="window">Cap. 2+</span>
+        </div>
+        <div class="row">
+          <label><input type="checkbox"><span class="name">Um Pescador de Peixes</span></label>
+          <span class="giver">Jeremy Gill</span><span class="window">Cap. 2+</span>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-h">Capítulo 3 <span class="line"></span></div>
+        <div class="row sealed" data-reveal="Missão de exemplo revelada — no app real, o nome e o NPC aparecem aqui.">
+          <span class="stamp">Lacrado</span>
+          <span class="name">? ? ?</span>
+          <span class="window">Cap. 3+</span>
+          <button class="break-seal">Quebrar lacre</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-h">Capítulos futuros — 11 missões lacradas <span class="line"></span></div>
+        <div class="row sealed" data-reveal="Outra missão de exemplo revelada.">
+          <span class="stamp">Lacrado</span>
+          <span class="name">? ? ?</span>
+          <span class="window">Cap. 4–6</span>
+          <button class="break-seal">Quebrar lacre</button>
+        </div>
+        <div class="row sealed" data-reveal="Mais um exemplo.">
+          <span class="stamp">Lacrado</span>
+          <span class="name">? ? ?</span>
+          <span class="window">Cap. 5+</span>
+          <button class="break-seal">Quebrar lacre</button>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--cream-dim)">Ao mudar o "Capítulo atual" no topo para 4+, os lacres do capítulo 4 se abrem sozinhos — teste no seletor.</p>
+    </section>
+
+    <!-- ================= DEMAIS PADRÕES ================= -->
+    <section class="view" id="v-pedidos">
+      <h2>Solicitações de Itens <small>Pedidos dos companheiros de acampamento</small></h2>
+      <div class="row done">
+        <label><input type="checkbox" checked><span class="name">Lápis (exemplo ilustrativo)</span></label>
+        <span class="giver">Companheiro do acampamento</span><span class="window">Cap. 2–3</span>
+      </div>
+      <div class="row sealed" data-reveal="Pedido revelado — item + quem pediu.">
+        <span class="stamp">Lacrado</span><span class="name">? ? ?</span>
+        <span class="window">Cap. 4</span><button class="break-seal">Quebrar lacre</button>
+      </div>
+      <p class="placeholder" style="margin-top:16px">Mesmo padrão de lista da aba Missões — linha com check, quem pediu e janela.</p>
+    </section>
+
+    <section class="view" id="v-colecionaveis">
+      <h2>Colecionáveis <small>Grupos colapsáveis por tipo</small></h2>
+      <div class="group">
+        <div class="group-h">Mapas de Tesouro · 2/4 encontrados <span class="line"></span></div>
+        <div class="row done"><label><input type="checkbox" checked><span class="name">Tesouro da Gangue Jack Hall (3 mapas)</span></label></div>
+        <div class="row done"><label><input type="checkbox" checked><span class="name">Tesouro do Cartão-Postal Venenoso (3 mapas)</span></label></div>
+        <div class="row"><label><input type="checkbox"><span class="name">Tesouro de Le Trésor des Morts (2 mapas)</span></label></div>
+        <div class="row sealed" data-reveal="Caça ao tesouro revelada."><span class="stamp">Lacrado</span><span class="name">? ? ?</span><span class="window">Cap. 4+</span><button class="break-seal">Quebrar lacre</button></div>
+      </div>
+      <p class="placeholder">Cartas de Cigarro (12 coleções), Ossos de Dinossauro (30), Entalhes em Rocha (10), Apanhadores de Sonhos (20) — todos neste mesmo padrão de grupo + progresso.</p>
+    </section>
+
+    <section class="view" id="v-caca">
+      <h2>Caça &amp; Pesca Especiais <small>Animais lendários · Peixes lendários · Pedidos de caça</small></h2>
+      <div class="group">
+        <div class="group-h">Animais Lendários · 1/16 <span class="line"></span></div>
+        <div class="row done"><label><input type="checkbox" checked><span class="name">Urso Lendário (Bharati)</span></label><span class="giver">materiais: talismã disponível</span></div>
+        <div class="row"><label><input type="checkbox"><span class="name">Lobo Lendário</span></label></div>
+      </div>
+      <p class="placeholder">Peixes lendários (14) e Pedidos de Caça (5, um por vez via correio) seguem o mesmo padrão.</p>
+    </section>
+
+    <section class="view" id="v-acampamento">
+      <h2>Acampamento <small>Melhorias do livro-razão · Bolsas do Pearson</small></h2>
+      <div class="group">
+        <div class="group-h">Bolsas do Pearson · exige peles perfeitas <span class="line"></span></div>
+        <div class="row"><label><input type="checkbox"><span class="name">Bolsa do Caçador — 1&times; pele perfeita de veado</span></label><span class="window">enquanto o acampamento existir</span></div>
+        <div class="row"><label><input type="checkbox"><span class="name">Bolsa da Lenda do Leste (todas as bolsas)</span></label></div>
+      </div>
+      <p class="placeholder">Melhorias do livro-razão e contribuições no mesmo padrão de checklist.</p>
+    </section>
+
+    <section class="view" id="v-compendio">
+      <h2>Compêndio <small>Listas completas — busca obrigatória</small></h2>
+      <input class="search" type="search" placeholder="Buscar no compêndio (ex.: alce, sálvia, repetidora...)" oninput="alert('No app real: filtra as listas em tempo real.');this.value=''">
+      <div class="group">
+        <div class="group-h">Animais · 22/178 <span class="line"></span></div>
+        <div class="row done"><label><input type="checkbox" checked><span class="name">Veado-de-cauda-branca</span></label><span class="giver">estudado + caçado</span></div>
+        <div class="row"><label><input type="checkbox"><span class="name">Alce</span></label></div>
+      </div>
+      <p class="placeholder">Plantas (43), Peixes (14), Armas (59) em grupos idênticos, todos alcançados pela busca.</p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <span>Progresso salvo automaticamente neste navegador · backup via Exportar</span>
+  <span>Wireframe v1 — nada aqui é definitivo</span>
+</footer>
+
+<script>
+  // navegação entre abas
+  document.getElementById('nav').addEventListener('click', function(e){
+    var btn = e.target.closest('.nav-item'); if(!btn) return;
+    document.querySelectorAll('.nav-item').forEach(function(b){b.classList.remove('active')});
+    document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+    btn.classList.add('active');
+    document.getElementById('v-'+btn.dataset.v).classList.add('active');
+  });
+
+  // desafios — dados reais do jogador (Mestre Caçador e Sobrevivencialista a confirmar)
+  var desafios = [
+    ['Bandido',4],['Explorador',8],['Apostador',2],['Herborista',7],['Equitação',7],
+    ['Atirador de Elite',9],['Perito em Armas',4],['Mestre Caçador',0,true],['Sobrevivencialista',0,true]
+  ];
+  var chal = document.getElementById('chal');
+  desafios.forEach(function(d,i){
+    var pips=''; for(var p=1;p<=10;p++){ pips+='<span class="pip'+(p<=d[1]?(d[1]===10?' on max':' on'):'')+'"></span>'; }
+    chal.innerHTML +=
+      '<div class="ch">'+
+        '<div class="ch-head"><h3>'+d[0]+'</h3><span class="ch-rank">'+d[1]+'<span>/10</span></span></div>'+
+        '<div class="task">'+(d[2] ? '<span class="confirm-chip">nível a confirmar com você</span>'
+          : 'Objetivo do nível '+(d[1]+1)+' aparece aqui — sem spoiler, é tarefa de jogabilidade.')+'</div>'+
+        '<div class="stepper"><button onclick="step('+i+',-1)" aria-label="diminuir">&minus;</button>'+
+        '<div class="pips">'+pips+'</div>'+
+        '<button onclick="step('+i+',1)" aria-label="aumentar">&plus;</button></div>'+
+      '</div>';
+  });
+  function step(){ alert('No app real: ajusta o nível e salva na hora.'); }
+
+  // quebrar lacre — assinatura anti-spoiler
+  document.body.addEventListener('click', function(e){
+    var b = e.target.closest('.break-seal'); if(!b) return;
+    var row = b.closest('.row.sealed'); if(!row) return;
+    if(!confirm('Quebrar o lacre revela o conteúdo deste item. Continuar?')) return;
+    row.classList.remove('sealed');
+    row.querySelector('.name').textContent = row.dataset.reveal;
+    row.querySelector('.stamp').remove(); b.remove();
+    row.insertAdjacentHTML('afterbegin','<input type="checkbox" style="width:17px;height:17px;accent-color:var(--gold)">');
+  });
+
+  // seletor de capítulo abre lacres alcançados
+  document.getElementById('chsel').addEventListener('change', function(){
+    var n = this.selectedIndex + 1; // cap 1..6, 7=Ep I, 8=Ep II
+    if(n >= 4){
+      document.querySelectorAll('.row.sealed').forEach(function(row){
+        var w = row.querySelector('.window');
+        if(w && /Cap\. 4/.test(w.textContent)){
+          row.classList.remove('sealed');
+          row.querySelector('.name').textContent = row.dataset.reveal + ' (aberto pelo avanço de capítulo)';
+          var s=row.querySelector('.stamp'); if(s) s.remove();
+          var b=row.querySelector('.break-seal'); if(b) b.remove();
+        }
+      });
+    }
+  });
+</script>
+</body>
+</html>

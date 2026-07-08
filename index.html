@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RDR2 — Diário de Extras</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e0c09'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-weight='bold' font-size='19' fill='%23c23b2e' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">RDR2 <em>&mdash;</em> Diário de Extras</div>
+  <div class="chapter">
+    <label for="chsel">Capítulo atual</label>
+    <select id="chsel" title="Controla o que fica lacrado"></select>
+  </div>
+  <div class="spacer"></div>
+  <div class="tools">
+    <button class="btn" id="btn-export">Exportar progresso</button>
+    <button class="btn" id="btn-import">Importar</button>
+    <input type="file" id="file-import" accept="application/json" hidden>
+  </div>
+  <div class="overall"><b id="overall-pct">0%</b><span>Extras concluídos</span></div>
+</header>
+
+<div class="shell">
+  <nav id="nav" aria-label="Categorias"></nav>
+  <main id="main"></main>
+</div>
+
+<footer>
+  <span>Progresso salvo automaticamente neste navegador &middot; faça backup com "Exportar"</span>
+  <span><button class="btn btn-danger" id="btn-reset">Zerar progresso</button></span>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
